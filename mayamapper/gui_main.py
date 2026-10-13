@@ -28,14 +28,14 @@ def gui():
     #############################
     # Hard coding for development
     seg_model = 'rim_substrate_v1'
-    inDir = r'Z:\scratch\MayaMapper_Debug\mosaics'
+    inDir = r'/mnt/z/scratch/kenchreai/mosaic'
     mosaicFileType = '.tif'
-    outDirTop = r'Z:\scratch\MayaMapper_Debug'
+    outDirTop = r'/mnt/z/scratch/kenchreai'
     projName = 'maya_mapper_test'
     mapRast = True
     mapShp = True
 
-    epsg = 32618
+    epsg = 2100
 
     windowSize_m = (18, 18)
     window_stride = 6
@@ -49,6 +49,9 @@ def gui():
     smoothTol_m = 0.3 # Smoothing tolerance in meters, higher = more smoothing
 
     deleteIntData = True
+
+    # True averages/exports each transect separately; False combines transects.
+    keepIndividualMaps = False
 
     
 
@@ -81,6 +84,7 @@ def gui():
         modelDir=modelDir,
         predBatchSize=predBatchSize,
         deleteIntData=deleteIntData,
+        keepIndividualMaps=keepIndividualMaps,
         minPatchSize = minPatchSize_m2,
         smoothShp = smoothShp,
         smoothTol_m = smoothTol_m,

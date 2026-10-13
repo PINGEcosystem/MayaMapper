@@ -6,6 +6,15 @@ Copyright (c) 2025 Cameron S. Bodine
 # Imports
 import os, sys
 
+# Add package root to the path.
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PACKAGE_DIR = os.path.dirname(SCRIPT_DIR)
+sys.path.append(PACKAGE_DIR)
+
+from mayamapper.runtime_env import configure_geo_data_paths
+
+configure_geo_data_paths()
+
 from osgeo import gdal
 gdal.PushErrorHandler('CPLQuietErrorHandler')
 
@@ -15,7 +24,6 @@ PACKAGE_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.append(PACKAGE_DIR)
 
 from pingtile.runtime import prepare_windows_mapper_runtime
-
 prepare_windows_mapper_runtime(preload_torch=True)
 
 # Set GHOSTVISION utils dir

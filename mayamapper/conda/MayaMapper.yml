@@ -19,12 +19,12 @@ dependencies:
   - pip:
       - --index-url https://download.pytorch.org/whl/cpu
       - --extra-index-url https://pypi.org/simple
-      # - mayamapper
-      # - pingseg
-      # - pingtile
+      - mayamapper
+      - pingseg
+      - pingtile
       - doodleverse_utils
       - psutil
-      - transformers<5[torch]
+      - transformers[torch]<5
       # - torch
       - opencv-python
       - rsa
