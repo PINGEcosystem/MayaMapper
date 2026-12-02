@@ -6,8 +6,6 @@ Copyright (c) 2025 Cameron S. Bodine
 # Imports
 import os, sys
 
-from mayamapper.utils import printUsage#, avg_npz_files, map_npzs
-
 # Debug
 pingTilePath = os.path.normpath('../PINGTile')
 pingTilePath = os.path.abspath(pingTilePath)
@@ -19,10 +17,7 @@ pingSegPath = os.path.abspath(pingSegPath)
 sys.path.insert(0, pingSegPath)
 sys.path.insert(0, 'src')
 
-from pingtile.mapper_workflow import run_mapper_workflow
-from pingtile.runtime import prepare_windows_mapper_runtime
-
-prepare_windows_mapper_runtime(preload_torch=True)
+from pingtile.model_preparation import prepare_mapper_model
 
 # Set MAYAMAPPER utils dir
 USER_DIR = os.path.expanduser('~')
@@ -53,6 +48,10 @@ def do_work(
         ):
     '''
     '''
+    prepare_mapper_model(modelDir, 'MayaMapper')
+    from mayamapper.utils import printUsage
+    from pingtile.mapper_workflow import run_mapper_workflow
+
     run_mapper_workflow(
         mapper_name='MayaMapper',
         releases_repo='MayaMapper',

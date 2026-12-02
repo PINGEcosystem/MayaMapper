@@ -11,18 +11,10 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PACKAGE_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.append(PACKAGE_DIR)
 
-from pingtile.runtime import configure_geo_data_paths, prepare_windows_mapper_runtime
-configure_geo_data_paths()
-
-from osgeo import gdal
-gdal.PushErrorHandler('CPLQuietErrorHandler')
-
 # Add the package root to the path, may not need after pypi package...
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PACKAGE_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.append(PACKAGE_DIR)
-
-prepare_windows_mapper_runtime(preload_torch=True)
 
 # Set GHOSTVISION utils dir
 USER_DIR = os.path.expanduser('~')

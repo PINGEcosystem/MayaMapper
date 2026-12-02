@@ -67,6 +67,10 @@ def gui():
     else:
         raise ValueError('seg_model not recognized: {}'.format(seg_model))
 
+    from pingtile.model_preparation import prepare_mapper_model
+    prepare_mapper_model(modelDir, 'MayaMapper')
+    from osgeo import gdal
+    gdal.PushErrorHandler('CPLQuietErrorHandler')
     from mayamapper.maya_mapper import do_work
     print('\n\nMapping habitat with MAYAMAPPER model...\n\n')
     do_work(
