@@ -11,8 +11,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PACKAGE_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.append(PACKAGE_DIR)
 
-from mayamapper.runtime_env import configure_geo_data_paths
-
+from pingtile.runtime import configure_geo_data_paths, prepare_windows_mapper_runtime
 configure_geo_data_paths()
 
 from osgeo import gdal
@@ -23,7 +22,6 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PACKAGE_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.append(PACKAGE_DIR)
 
-from pingtile.runtime import prepare_windows_mapper_runtime
 prepare_windows_mapper_runtime(preload_torch=True)
 
 # Set GHOSTVISION utils dir
